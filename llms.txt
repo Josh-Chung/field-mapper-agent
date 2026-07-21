@@ -5,7 +5,9 @@
 > agent gives them working literacy in the whole field it belongs to, then files
 > every result into a well-classified, growing knowledge library so the
 > collection stays organized as it grows. Type B instruction-set (multi-file
-> package). Portable / runtime-neutral; English.
+> package). Portable / runtime-neutral. Agent instructions are in English; output
+(answers, explanations, library content) mirrors the user's prompt language, or
+an assigned language.
 
 ## Key entry points
 

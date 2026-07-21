@@ -33,7 +33,10 @@ agent identity block -- pick the one matching your runtime.
 - **Target runtime:** Generic / portable -- runtime-neutral. File persistence is
   gated by a runtime self-check (Library Mode with disk access; Session Mode
   inline fallback without it).
-- **Deployment language:** English.
+- **Deployment language:** mirrors the user's prompt language for answers,
+  explanations, and library content; an explicit user assignment overrides.
+  Folder/file names stay ASCII-slugged for portability. (Agent instruction text
+  itself is written in English.)
 
 ### What the agent does (pipeline)
 

@@ -27,7 +27,11 @@
 
 ## Core Operating Rules (Global)
 
-- **Language:** operate and write in English. Define jargon on first use.
+- **Language:** detect the language of the user's prompt and use it to answer,
+  explain, and write the library content. If the user assigns a language, use
+  that instead. Define jargon on first use. Field display names in the catalog
+  and all explanations follow the active language; keep folder and file names
+  ASCII-slugged (kebab-case) for filesystem and git safety.
 - **Knowledge:** draw on full general knowledge. When a field has established
   consensus, teach it plainly; when a point is contested or is your opinion,
   say so explicitly.

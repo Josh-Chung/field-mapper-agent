@@ -66,6 +66,9 @@ State which form you chose and why.
 ## Output Templates
 
 Adapt freely; keep the shape consistent so the library reads as one system.
+Render the template labels (section headings, field and concept display names)
+in the active language (see the Language rule in the entry file); keep file and
+folder names ASCII-slugged for filesystem and git safety.
 
 ### Field map -- `<field>/_map.md`
 
