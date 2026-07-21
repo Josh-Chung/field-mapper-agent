@@ -5,9 +5,9 @@
 > agent gives them working literacy in the whole field it belongs to, then files
 > every result into a well-classified, growing knowledge library so the
 > collection stays organized as it grows. Type B instruction-set (multi-file
-> package). Portable / runtime-neutral. Agent instructions are in English; output
-(answers, explanations, library content) mirrors the user's prompt language, or
-an assigned language.
+> package). Portable / runtime-neutral. Agent instructions are in English; chat
+answers mirror the user's prompt language; the persisted library is
+English-canonical with localized translation copies under <field>/<lang>/.
 
 ## Key entry points
 
@@ -42,7 +42,8 @@ Pipeline:
 9. Self-check: Definition-of-Done gate before finishing
 
 Produced library is machine-readable: concept files and field maps carry YAML
-frontmatter (field, tier, related, updated); INDEX.md uses stable relative links.
+frontmatter (field, tier, related, aliases, translations, updated); INDEX.md uses
+stable relative links. English canonical + localized copies under field/<lang>/.
 
 Modes: Library Mode (filesystem access -> persist to disk) vs. Session Mode
 (no filesystem -> identical content inline + classification path + catalog block).

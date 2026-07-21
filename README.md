@@ -33,10 +33,10 @@ agent identity block -- pick the one matching your runtime.
 - **Target runtime:** Generic / portable -- runtime-neutral. File persistence is
   gated by a runtime self-check (Library Mode with disk access; Session Mode
   inline fallback without it).
-- **Deployment language:** mirrors the user's prompt language for answers,
-  explanations, and library content; an explicit user assignment overrides.
-  Folder/file names stay ASCII-slugged for portability. (Agent instruction text
-  itself is written in English.)
+- **Deployment language:** chat answers mirror the user's prompt language
+  (assignment overrides); the persisted **library is English-canonical**, with
+  localized translation copies under `<field>/<lang>/` for non-English queries.
+  Paths stay ASCII. (Agent instruction text itself is written in English.)
 
 ### What the agent does (pipeline)
 
@@ -84,9 +84,13 @@ stays clean; nothing is duplicated.
   Library Mode (disk) or Session Mode (inline + paste-ready catalog), so file
   I/O is never faked.
 - **Machine-readable library.** Concept files and field maps carry YAML
-  frontmatter (`field`, `tier`, `related`, `updated`) and `INDEX.md` uses stable
-  relative links, so the growing library is parseable by downstream AI tools
-  (search, RAG, other agents), not just human-readable.
+  frontmatter (`field`, `tier`, `related`, `aliases`, `translations`, `updated`)
+  and `INDEX.md` uses stable relative links, so the growing library is parseable
+  by downstream AI tools (search, RAG, other agents), not just human-readable.
+- **English-canonical, localized copies.** The persisted library is authored in
+  English (densest, most-vetted sources); a non-English query gets a faithful
+  translation copy under `<field>/<lang>/`, detected via `aliases` so it is never
+  mistaken for a new concept. Chat answers are always in the user's language.
 
 ### Example
 

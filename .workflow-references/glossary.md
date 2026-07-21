@@ -30,3 +30,7 @@ tags: [vocabulary, consistency]
 | Session Mode | Runtime state without filesystem access; content delivered inline | chat mode, text mode, fallback mode |
 | Library Ceiling Check | The anti-clutter guard that proposes a shelf reorganization when a field grows crowded | ceiling check (unqualified), split check |
 | mental model | The 1-2 organizing ideas that make a field's concepts cohere | framework, big picture, overview |
+| canonical content | The English source-of-truth version of a field map or concept file | master copy, original |
+| localized copy | A translation of the English canonical under `<field>/<lang>/`; not a new concept | translated version, language variant |
+| language sub-directory | `<field>/<lang>/` (ISO 639-1) holding localized copies | locale folder, translation folder |
+| aliases | Frontmatter list of a concept's other-language names and synonyms; the cross-language match key | alternate names, synonyms |

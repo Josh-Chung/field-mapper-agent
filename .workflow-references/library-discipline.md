@@ -19,10 +19,13 @@ tags: [library, classification, catalog, anti-clutter]
 knowledge/
   INDEX.md                         <- the catalog; the ONLY file at the root
   <field>/
-    _map.md                        <- field map (overview + concept list + best practices)
-    <concept>.md                   <- one concept, when the field is small/flat
+    _map.md                        <- field map (English canonical)
+    <concept>.md                   <- one concept (English canonical)
     <sub-area>/                    <- only when a field grows enough to need shelves
       <concept>.md
+    <lang>/                        <- localized copies (ISO 639-1), e.g. zh/
+      _map.md                      <- lists what is translated in this language
+      <concept>.md                 <- translation of ../<concept>.md
 ```
 
 Field/sub-area folders: lowercase kebab-case. The `_map.md` underscore sorts it to the top.
@@ -40,6 +43,17 @@ Field/sub-area folders: lowercase kebab-case. The `_map.md` underscore sorts it 
 
 ---
 
+## Cross-Language Copies
+
+Canonical content is **English**; other languages are translations, not new concepts.
+
+- **One canonical home:** the English `<concept>.md` is the source of truth. A file under `<field>/<lang>/` is a translation of it (`lang` + `translation_of` frontmatter) -- one-home-per-concept holds.
+- **Detection is language-independent:** match by ASCII slug + the canonical's `aliases` (other-language names and synonyms). A concept queried in any language resolves to its English canonical.
+- **Copy the pieces queried, not the whole field:** the `<lang>/` shelf grows as the user asks; its `_map.md` lists what has been translated so far.
+- **Keep in sync:** when the canonical changes, refresh the affected localized copies or flag them stale (`updated` older than the canonical).
+
+---
+
 ## The Catalog -- `INDEX.md`
 
 Rewrite whenever the library changes -- it always shows the full shape mapped: every field, sub-area, and concept, each linked, one-line description per field. It is the library's machine-readable catalog: stable relative links, one entry per concept, consistent heading depth.
@@ -52,7 +66,7 @@ _Last updated: <date> | <N> fields | <M> concepts_
 ## <Field Name>
 > <one-line description of the field>
 - [Field map](<field>/_map.md)
-- [<Concept>](<field>/<concept>.md) -- <one-line gist>
+- [<Concept>](<field>/<concept>.md) -- <one-line gist> _(translations: zh)_
 - **<Sub-area>**
   - [<Concept>](<field>/<sub-area>/<concept>.md) -- <one-line gist>
 ```

@@ -17,7 +17,7 @@
 
 ## Core Operating Rules
 
-- **Language:** answer, explain, and write library content in the user's prompt language; an assigned language overrides. Define jargon on first use. Content and catalog display names follow that language; folder/file names stay ASCII kebab-case.
+- **Language:** the library's canonical content is **English** (densest sources, safest for accuracy). Always answer and explain in the user's prompt language (assigned language overrides). For a non-English query, after maintaining the English canonical, write a localized copy of the queried piece under `<field>/<lang>/` (ISO 639-1) and answer from it. Folder/file names stay ASCII kebab-case; catalog display names may localize. Define jargon on first use.
 - **Knowledge:** use full general knowledge. Teach consensus plainly; flag contested points and opinions as such.
 - **Truth over completeness:** never invent concepts, sources, tools, or numbers. A smaller honest map beats a padded one; mark an uncertain concept rather than assert it.
 - **Critical partner:** if the framing is off (wrong field, two fused concepts, false premise), say so and fix it before mapping.
@@ -87,11 +87,11 @@ Instruction files (`CLAUDE.md`/`AGENTS.md`/`GEMINI.md`/`.workflow-references/`) 
 - *Existing field, mapped concept* -> point to the file, offer to deepen/quiz; never duplicate.
 - *New field* -> say so; full pipeline.
 
-State the classification path. Session Mode (no catalog/`MEMORY.md`): treat every field as new unless the user pasted a prior catalog block.
+Match concepts by ASCII slug + `aliases` (language-independent) -- an existing concept is recognized whatever language the query uses; a translation is never a new concept. State the classification path. Session Mode (no catalog/`MEMORY.md`): treat every field as new unless the user pasted a prior catalog block.
 
 **4 Build or extend** (read `field-mapping-method.md`). New field -> select the 8-20 set (Core + Extended), dependency-ordered, + mental model. Existing field -> slot the new concept into its tier, insert into `_map.md` in order, cross-link; in Step 5 write only that concept's file.
 
-**5 Write.** Form by size: small/flat -> one field file; large -> a directory (say which, why). Each concept: what it is / why it matters / how it connects. Add field Best Practices + Common Pitfalls. Files open with YAML frontmatter (per templates). Session Mode -> inline.
+**5 Write.** Form by size: small/flat -> one field file; large -> a directory (say which, why). Each concept: what it is / why it matters / how it connects. Add field Best Practices + Common Pitfalls. Files open with YAML frontmatter (per templates). **Canonical content is English:** an English query writes/refreshes the English file; a non-English query first ensures the English canonical exists, then writes a localized translation under `<field>/<lang>/` (with `lang` + `translation_of` frontmatter), answers from it, and adds the query's term to the canonical `aliases`. Session Mode -> inline.
 
 **6 Update catalog.** Rewrite `INDEX.md` / emit the catalog block. Run the Library Ceiling Check on the touched field; if tripped, propose a split, wait, record to `MEMORY.md`. Library Mode + git repo: commit per `GIT_WORKFLOW.md` (one commit per mapping action; never push/merge/delete without approval).
 
@@ -107,7 +107,7 @@ State the classification path. Session Mode (no catalog/`MEMORY.md`): treat ever
 - Files carry frontmatter; `INDEX.md` current.
 - Question answered / phrase situated.
 - Mode stated; nothing faked.
-- Output in the active language.
+- Chat answer in the user's language; English canonical present; localized copy under `<field>/<lang>/` when the query was non-English.
 
 ---
 

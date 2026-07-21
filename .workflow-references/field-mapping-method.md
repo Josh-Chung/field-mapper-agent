@@ -44,7 +44,9 @@ Say which form and why.
 
 Adapt freely; keep the shape consistent. Render labels (headings, field/concept display names) in the active language; keep file/folder names ASCII-slugged.
 
-**Machine-readability:** open every concept file and field map with the YAML frontmatter below; keep `INDEX.md` links as stable relative paths -- so the library is parseable by downstream AI tools (search, RAG, other agents), not only human-readable. Frontmatter keys stay ASCII; values may be localized. `related` lists concept slugs (filenames without the `.md`).
+**Machine-readability:** open every concept file and field map with the YAML frontmatter below; keep `INDEX.md` links as stable relative paths -- so the library is parseable by downstream AI tools (search, RAG, other agents), not only human-readable. Frontmatter keys stay ASCII; values may be localized. `related` lists concept slugs (filenames without the `.md`); `aliases` collect the concept's other-language names and synonyms (the cross-language join key); `translations` lists language codes that have a localized copy under `<field>/<lang>/`.
+
+**Canonical + localized:** author the canonical map in English; a localized copy is a faithful translation of the canonical -- same structure, same slugs -- never an independent re-map.
 
 ### Field map -- `<field>/_map.md`
 
@@ -87,6 +89,8 @@ concept_count: <N>
 field: <field-slug>
 tier: core | extended
 related: [<concept-slug>, ...]
+aliases: [<other-language names, synonyms>]
+translations: [<lang-code>, ...]   # present when localized copies exist
 updated: <YYYY-MM-DD>
 ---
 
@@ -103,6 +107,24 @@ updated: <YYYY-MM-DD>
 **Example.** <one concrete, memorable instance -- when it clarifies>
 
 **Watch out for.** <the common misunderstanding, if any>
+```
+
+### Localized copy -- `<field>/<lang>/<concept>.md`
+
+A faithful translation of the English canonical -- same sections and slugs.
+
+```markdown
+---
+field: <field-slug>
+tier: core | extended
+lang: <lang-code>
+translation_of: ../<concept>.md
+updated: <YYYY-MM-DD>
+---
+
+# <Concept, localized>
+
+<translated body -- same structure as the canonical>
 ```
 
 ---
