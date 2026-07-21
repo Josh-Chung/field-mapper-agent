@@ -42,9 +42,11 @@ agent identity block -- pick the one matching your runtime.
 1. **Read the input** -- a question, a bare concept, or a misframed prompt.
 2. **Locate the field** -- *confirm only if genuinely ambiguous*.
 3. **Classify into the library** -- decide the shelf before writing (organic
-   taxonomy; root stays clean; primary field for cross-field concepts).
-4. **Build the field map** -- 8-20 load-bearing concepts, split into a Core tier
-   (~5-10 must-knows) and an Extended tier, ordered by dependency.
+   taxonomy; root stays clean; primary field for cross-field concepts). If the
+   field already exists, *point it out* and show what is on that shelf.
+4. **Build or extend the field map** -- new field: 8-20 load-bearing concepts in
+   a Core tier (~5-10 must-knows) + an Extended tier, ordered by dependency.
+   Existing field: add the new concept to the existing map without rebuilding it.
 5. **Write the deliverable** -- adaptive form (small field -> single file; large
    field -> directory); each concept as *what it is / why it matters / how it
    connects*, plus field Best Practices and Common Pitfalls.

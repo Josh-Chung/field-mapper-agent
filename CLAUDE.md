@@ -175,16 +175,30 @@ time.
 
 ### Step 3 - Classify into the library
 
-Read `.workflow-references/library-discipline.md`. Decide *where it belongs*
-before writing: existing vs. new field, existing vs. new concept, primary field
-for a cross-field concept. Reuse prior classifications recorded in `MEMORY.md`.
+Read `.workflow-references/library-discipline.md`. First **check whether the
+field already exists** in the library (consult the catalog and prior
+classifications in `MEMORY.md`), then announce the result before writing:
+
+- **Field already in the library, concept is new:** point it out -- name the
+  existing field and show what is already on that shelf -- then add the new
+  concept to that field. Do not re-map the field from scratch.
+- **Field already in the library, concept already mapped:** point to the
+  existing concept file and offer to deepen it or quiz on it; never duplicate.
+- **New field:** say so; the full mapping pipeline applies.
+
 State the classification path you will use.
 
-### Step 4 - Build the field map
+### Step 4 - Build or extend the field map
 
-Read `.workflow-references/field-mapping-method.md`. Select the load-bearing
-concept set (8-20; Core ~5-10 + Extended), ordered by dependency, and prepare
-the field's mental model.
+Read `.workflow-references/field-mapping-method.md`.
+
+- **New field:** select the load-bearing concept set (8-20; Core ~5-10 +
+  Extended), ordered by dependency, and prepare the field's mental model.
+- **Existing field, new concept:** do not rebuild the map. Place the new concept
+  in the right tier, insert it into the existing `_map.md` in dependency order,
+  and cross-link it to the concepts it depends on or relates to. In Step 5, write
+  only that concept's file and update the map -- leave the other concept files
+  untouched.
 
 ### Step 5 - Write the deliverable
 
