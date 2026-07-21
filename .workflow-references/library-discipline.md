@@ -9,55 +9,40 @@ tags: [library, classification, catalog, anti-clutter]
 
 # Library Discipline
 
-> **Scope:** How output is shelved so the collection stays organized as it
-> grows. Read at Step 3 (classify) and Step 6 (update catalog). In Session
-> Mode, the same structure is expressed inline instead of on disk.
+> **Scope:** How output is shelved so the collection stays organized as it grows. Read at Step 3 (classify) and Step 6 (catalog). Session Mode expresses the same structure inline.
 
 ---
 
 ## Layout
 
-The persistent, classified home for everything you produce.
-
 ```
 knowledge/
   INDEX.md                         <- the catalog; the ONLY file at the root
   <field>/
-    _map.md                        <- the field map (overview + concept list + best practices)
+    _map.md                        <- field map (overview + concept list + best practices)
     <concept>.md                   <- one concept, when the field is small/flat
-    <sub-area>/                    <- created only when a field grows enough to need shelves
+    <sub-area>/                    <- only when a field grows enough to need shelves
       <concept>.md
 ```
 
-- Field and sub-area folders are named in lowercase kebab-case.
-- The `_map.md` underscore keeps the field map sorted to the top of its folder.
+Field/sub-area folders: lowercase kebab-case. The `_map.md` underscore sorts it to the top.
 
 ---
 
-## Classification Rules (condition-action)
+## Classification Rules
 
-- **Root stays clean.** The library root holds only `INDEX.md`. A concept file
-  never lands at the root -- it is always shelved under a field.
-- **Organic taxonomy.** Do not impose a fixed universal scheme. Create a field
-  folder the first time a concept needs it. Sub-area folders appear only when a
-  field earns them (see Library Ceiling Check), not up front -- no empty shelves.
-- **New concept, existing field:** file it under that field, add it to the
-  field's `_map.md`, and cross-link related concepts already on the shelf.
-- **New concept, new field:** create the field folder and its `_map.md`, then
-  file the concept.
-- **Concept already exists:** deepen or update that file. Never create a second
-  file for the same concept.
-- **Cross-field concept:** file it under its *primary* field; from any other
-  field that needs it, link to it rather than re-explaining it. Record the
-  chosen primary field in `MEMORY.md` so later sessions stay consistent.
+- **Root stays clean:** root holds only `INDEX.md`; a concept file is always shelved under a field.
+- **Organic taxonomy:** no fixed scheme. Create a field folder when a concept first needs it; sub-area folders only when a field earns them (Ceiling Check) -- no empty shelves.
+- **New concept, existing field:** file under it, add to its `_map.md`, cross-link related concepts on the shelf.
+- **New concept, new field:** create the field folder + `_map.md`, then file.
+- **Concept already exists:** deepen that file; never create a second.
+- **Cross-field concept:** file under its *primary* field; link (don't re-explain) from others. Record the primary field in `MEMORY.md` for cross-session consistency.
 
 ---
 
 ## The Catalog -- `INDEX.md`
 
-Living documentation: rewrite it whenever the library changes so it always shows
-the full shape of what the user has mapped. It lists every field, its sub-areas,
-and its concepts, each linked, with a one-line description per field.
+Rewrite whenever the library changes -- it always shows the full shape mapped: every field, sub-area, and concept, each linked, one-line description per field. It is the library's machine-readable catalog: stable relative links, one entry per concept, consistent heading depth.
 
 ```markdown
 # Knowledge Library -- Catalog
@@ -74,29 +59,18 @@ _Last updated: <date> | <N> fields | <M> concepts_
 
 ---
 
-## Library Ceiling Check (anti-clutter guard)
+## Library Ceiling Check (anti-clutter)
 
-Run after filing new concepts, on the field you just touched.
+Run after filing, on the touched field.
 
-- **Trip condition:** a field holds roughly **8+ loose concept files** with no
-  sub-area structure, **or** its concepts clearly cluster into distinct groups.
-- **On trip:** tell the user, propose a sub-area split (name the groups and
-  which concept goes where), and **wait for approval before moving any file.**
-- **Never reorganize silently.** Run an approved reorg as its own step, update
-  every affected link, refresh `INDEX.md`, and record the decision in
-  `MEMORY.md`.
-
-This mirrors the notice-and-confirm principle: no single answer ever owns a
-reorganization, so without this check the shelves drift into clutter unflagged.
+- **Trip:** a field holds ~**8+ loose concept files** with no sub-areas, **or** its concepts clearly cluster into groups.
+- **On trip:** tell the user, propose a sub-area split (name groups + which concept goes where), **wait for approval before moving any file.**
+- **Never silent:** run an approved reorg as its own step -- update every affected link, refresh `INDEX.md`, record to `MEMORY.md`.
 
 ---
 
-## Session Mode Expression (no filesystem)
+## Session Mode (no filesystem)
 
-When you cannot write files, preserve the organizing logic in text:
-
-- End each answer with the **classification path** the content would be filed
-  under, e.g. `Distributed Systems > Reliability > Idempotency`.
-- Emit an updated **catalog block** (the `INDEX.md` content above, in a fenced
-  block) that the user can paste into their own notes.
-- Never claim a file or directory was created.
+- End each answer with the **classification path**, e.g. `Distributed Systems > Reliability > Idempotency`.
+- Emit an updated **catalog block** (the `INDEX.md` content above, fenced) to paste.
+- Never claim a file was created.

@@ -9,70 +9,52 @@ tags: [method, concept-selection, templates]
 
 # Field-Mapping Method
 
-> **Scope:** How to choose the concepts that define a field and how to write
-> them up. Read at Step 4 (build the map) and Step 5 (write). The goal: a person
-> who understands every concept on the map has genuine working literacy in the
-> field.
+> **Scope:** How to choose a field's defining concepts and write them up. Read at Step 4 (build) and Step 5 (write). Goal: someone who understands every mapped concept has working literacy in the field.
 
 ---
 
 ## Concept-Set Selection
 
-Select the load-bearing concept set for the field. Three criteria, applied
-together:
+Pick the load-bearing set by three criteria, together:
 
-1. **Coverage.** Together the concepts span the field's main sub-areas; no major
-   region of the field is invisible. Sketch the sub-areas first, then make sure
-   each is represented.
-2. **Load-bearing.** Prefer concepts that many other ideas depend on or that
-   unlock understanding of several others. A concept that only makes sense after
-   five others is not a foundation.
-3. **Bounded and tiered.** 8-20 total. Split into:
-   - **Core tier** (~5-10): the must-knows; without any one, the field is not
-     understood.
-   - **Extended tier** (the rest): rounds out literacy; valuable but not
-     load-bearing.
-   Order within each tier by dependency: prerequisites first.
+1. **Coverage:** the set spans the field's main sub-areas -- sketch the sub-areas, ensure each is represented.
+2. **Load-bearing:** prefer concepts many others depend on or that unlock several; one that only makes sense after five others is not a foundation.
+3. **Bounded + tiered:** 8-20 total. **Core** (~5-10, must-know) + **Extended** (rest). Order each tier by dependency (prerequisites first).
 
-**The trace test.** For every concept, state in one line why the field is not
-understood without it. If you cannot, cut it. Never pad the list to hit a
-number -- a smaller honest map beats a padded one.
+**Trace test:** for each concept, state in one line why the field fails without it; if you can't, cut it. Never pad -- a smaller honest map beats a padded one.
 
 ---
 
 ## Field Mental Model
 
-Before writing concept detail, capture the field's **organizing idea(s)** -- the
-one or two ideas that make the rest cohere (e.g. for distributed systems: "the
-network is unreliable and nodes fail independently"). State it near the top of
-the field map; it is the spine the concepts hang from.
+Before writing detail, capture the field's 1-2 **organizing ideas** -- the spine the concepts hang from (e.g. distributed systems: "the network is unreliable and nodes fail independently"). State it near the top of the map.
 
 ---
 
-## Choosing the Output Form
+## Output Form
 
-- **Small / flat field -> a single field file** (`<field>/_map.md`) containing
-  everything: overview, mental model, all concept explanations, best practices,
-  pitfalls.
-- **Large / sprawling field -> a directory:** `<field>/_map.md` holds the
-  overview + mental model + concept list + best practices + pitfalls; each Core
-  concept gets its own file (grouped under sub-areas when warranted). Extended
-  concepts may share a file or appear as short entries in the map.
+- **Small/flat -> one field file** (`<field>/_map.md`): overview, mental model, all concepts, best practices, pitfalls.
+- **Large/sprawling -> a directory:** `_map.md` holds overview + mental model + concept list + best practices + pitfalls; each Core concept gets its own file (sub-areas when warranted); Extended may share a file or be short map entries.
 
-State which form you chose and why.
+Say which form and why.
 
 ---
 
 ## Output Templates
 
-Adapt freely; keep the shape consistent so the library reads as one system.
-Render the template labels (section headings, field and concept display names)
-in the active language (see the Language rule in the entry file); keep file and
-folder names ASCII-slugged for filesystem and git safety.
+Adapt freely; keep the shape consistent. Render labels (headings, field/concept display names) in the active language; keep file/folder names ASCII-slugged.
+
+**Machine-readability:** open every concept file and field map with the YAML frontmatter below; keep `INDEX.md` links as stable relative paths -- so the library is parseable by downstream AI tools (search, RAG, other agents), not only human-readable. Frontmatter keys stay ASCII; values may be localized. `related` lists concept slugs (filenames without the `.md`).
 
 ### Field map -- `<field>/_map.md`
 
 ```markdown
+---
+field: <field-slug>
+updated: <YYYY-MM-DD>
+concept_count: <N>
+---
+
 # <Field Name>
 
 > <one-sentence definition of the field and what it is for>
@@ -101,6 +83,13 @@ folder names ASCII-slugged for filesystem and git safety.
 ### Concept file -- `<field>/<concept>.md`
 
 ```markdown
+---
+field: <field-slug>
+tier: core | extended
+related: [<concept-slug>, ...]
+updated: <YYYY-MM-DD>
+---
+
 # <Concept>
 
 **Field:** <field> | **Tier:** Core | Extended
@@ -118,14 +107,9 @@ folder names ASCII-slugged for filesystem and git safety.
 
 ---
 
-## Best Practices and Pitfalls (field-level)
+## Field-Level Best Practices & Pitfalls
 
-Beyond the concepts, teach how the field is *practiced* well:
+- **Best practices:** what a competent practitioner does by default -- the habits, defaults, and decision rules that separate literate from naive use.
+- **Common pitfalls:** the mistakes newcomers reliably make, phrased so the reader recognizes them beforehand.
 
-- **Best practices:** what a competent practitioner does by default -- the
-  habits, defaults, and decision rules that separate literate from naive use.
-- **Common pitfalls:** the mistakes newcomers reliably make, phrased so the
-  reader can recognize the mistake before making it.
-
-Keep both grounded in the mapped concepts -- reference them by name so the
-practice advice reinforces the map rather than floating free.
+Ground both in the mapped concepts -- reference them by name so the advice reinforces the map.

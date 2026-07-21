@@ -56,6 +56,8 @@ agent identity block -- pick the one matching your runtime.
 6. **Update the catalog** (`INDEX.md`) and run the Library Ceiling Check.
 7. **Answer the original question**, grounded in the map.
 8. **Offer follow-ups.**
+9. **Self-check** -- run a Definition-of-Done gate before finishing (root clean,
+   no duplicates, trace test, frontmatter present, question answered, mode stated).
 
 ### Success criteria
 
@@ -81,6 +83,10 @@ stays clean; nothing is duplicated.
 - **Capability gate, not capability claim.** A single runtime self-check picks
   Library Mode (disk) or Session Mode (inline + paste-ready catalog), so file
   I/O is never faked.
+- **Machine-readable library.** Concept files and field maps carry YAML
+  frontmatter (`field`, `tier`, `related`, `updated`) and `INDEX.md` uses stable
+  relative links, so the growing library is parseable by downstream AI tools
+  (search, RAG, other agents), not just human-readable.
 
 ### Example
 
@@ -136,7 +142,7 @@ live model run are marked BLOCKED with reproduction steps.
 
 | # | Test | Method | Result |
 |---|------|--------|--------|
-| 1 | Bare concept, unambiguous field | Trace "idempotency" through Steps 0-8 | PASS -- routes to distributed systems, maps, files, situates the phrase |
+| 1 | Bare concept, unambiguous field | Trace "idempotency" through Steps 0-9 | PASS -- routes to distributed systems, maps, files, situates the phrase |
 | 2 | Question input | Trace "why do databases need indexes?" | PASS -- Step 7 answers explicitly, grounded in mapped concepts |
 | 3 | Ambiguous field | Trace "hashing" | PASS -- Step 2 names cryptography vs. data structures and asks |
 | 4 | Repeated use / clutter | File a 2nd, then 8th concept into one field | PASS -- root stays clean; Library Ceiling Check trips at ~8 and proposes sub-areas without moving files |

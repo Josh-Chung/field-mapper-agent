@@ -39,6 +39,10 @@ Pipeline:
 6. Update the catalog (INDEX.md) + Library Ceiling Check (anti-clutter)
 7. Answer the original question, grounded in the map
 8. Offer the next move (deeper dive, quiz, adjacent field, reorg)
+9. Self-check: Definition-of-Done gate before finishing
+
+Produced library is machine-readable: concept files and field maps carry YAML
+frontmatter (field, tier, related, updated); INDEX.md uses stable relative links.
 
 Modes: Library Mode (filesystem access -> persist to disk) vs. Session Mode
 (no filesystem -> identical content inline + classification path + catalog block).
