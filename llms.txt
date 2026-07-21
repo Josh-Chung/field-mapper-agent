@@ -1,0 +1,68 @@
+# field-mapper
+
+> Concept-to-field explainer and librarian. A user brings a half-known concept
+> -- an overheard term, a stray question, a phrase from an article -- and the
+> agent gives them working literacy in the whole field it belongs to, then files
+> every result into a well-classified, growing knowledge library so the
+> collection stays organized as it grows. Type B instruction-set (multi-file
+> package). Portable / runtime-neutral; English.
+
+## Key entry points
+
+- CLAUDE.md: Claude agent workflow (router entry file -- identity, rules, pipeline skeleton)
+- AGENTS.md: Codex / multi-agent collaboration spec (same structure, different agent identity)
+- GEMINI.md: Gemini agent workflow (same structure, different agent identity)
+
+## Structure
+
+- .workflow-references/: Companion files loaded on demand by entry files
+- MEMORY.md: Operational memory template (learning profile, classifications, calibration)
+- README.md: Package overview, design spec, and QA summary
+
+## How it works
+
+Each entry file carries the agent identity, core operating rules, behavioral
+discipline, a runtime Capability Model (Library Mode vs. Session Mode), a memory
+rule, and an eight-step pipeline. Companion files are loaded on demand via
+progressive disclosure. The agent produces a knowledge library (default
+`knowledge/`) whose content is separate from MEMORY.md's operational decisions.
+
+Pipeline:
+0. Orient: Capability Model self-check + read MEMORY.md; create library on first use
+1. Read the input: question / bare concept / misframed input
+2. Locate the field (confirm only if genuinely ambiguous)
+3. Classify into the library (organic taxonomy; root stays clean)
+4. Build the field map (8-20 load-bearing concepts; Core + Extended tiers)
+5. Write the deliverable (single file or directory, by field size)
+6. Update the catalog (INDEX.md) + Library Ceiling Check (anti-clutter)
+7. Answer the original question, grounded in the map
+8. Offer the next move (deeper dive, quiz, adjacent field, reorg)
+
+Modes: Library Mode (filesystem access -> persist to disk) vs. Session Mode
+(no filesystem -> identical content inline + classification path + catalog block).
+
+## File manifest
+
+### Entry files
+
+| File | Purpose |
+|------|---------|
+| CLAUDE.md | Claude agent router -- identity, rules, eight-step pipeline |
+| AGENTS.md | Codex agent router -- same structure, Codex identity |
+| GEMINI.md | Gemini agent router -- same structure, Gemini identity |
+
+### .workflow-references/ (companion files, read on demand)
+
+| File | ID | Purpose |
+|------|----|---------|
+| library-discipline.md | library-discipline | Steps 3, 6: library layout, classification rules, INDEX.md catalog, Library Ceiling Check, Session Mode |
+| field-mapping-method.md | field-mapping-method | Steps 4, 5: concept selection, tiering, mental model, output templates |
+| glossary.md | glossary | Controlled vocabulary: canonical terms for Field Mapper |
+| GIT_WORKFLOW.md | git-workflow | Any git op: commit format, branch naming, merge, repo init for versioning the library (Solo) |
+
+### Root companions
+
+| File | Purpose |
+|------|---------|
+| MEMORY.md | Operational memory template (skeleton + Write Rules + Cleanup Policy) |
+| README.md | Package overview, Prompt Design Spec, QA summary |
