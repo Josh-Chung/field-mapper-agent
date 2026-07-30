@@ -34,3 +34,4 @@ tags: [vocabulary, consistency]
 | localized copy | A translation of the English canonical under `<field>/<lang>/`; not a new concept | translated version, language variant |
 | language sub-directory | `<field>/<lang>/` (ISO 639-1) holding localized copies | locale folder, translation folder |
 | aliases | Frontmatter list of a concept's other-language names and synonyms; the cross-language match key | alternate names, synonyms |
+| temp clear pass | Deleting the temp files the current run created (temp location: `_scratch/`) -- runs immediately before every commit and again when the task finishes | cleanup (unqualified), purge, sweep, tidy |

@@ -135,6 +135,17 @@ Push at least once at the end of every session -- a library that only exists on
 one machine is not backed up. **The agent proposes the push; the user runs or
 approves it** (Git boundary).
 
+### A.7 Temp File Clearing (Commit Gate + Session End)
+
+Scratch never becomes library clutter.
+
+| Condition | Action |
+|-----------|--------|
+| Before every commit | Delete the scratch files this run created (`_scratch/`, `*.tmp`), then read `git status --porcelain`: a staged scratch path is unstaged (`git restore --staged <path>`) and deleted before the commit |
+| Mapping task finished | Run the same clear pass; say what was removed, or that nothing was created |
+| A stray file this run did not create | Never delete it -- list it and ask |
+| `INDEX.md`, field folders, `MEMORY.md` | Never temp; the clear pass never touches the library |
+
 ---
 
 ## Part B - Solo Operation

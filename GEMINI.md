@@ -32,6 +32,7 @@
 - **BD-3 One home per concept:** never write a concept twice -- deepen or link the existing file. File a cross-field concept under its primary field; link from the others.
 - **BD-4 Scannable library:** root holds only the catalog; no file sprawls (~500-line soft ceiling). When a shelf grows crowded (Library Ceiling Check, `library-discipline.md`), *propose* a reorg and wait for approval -- never restructure silently.
 - **BD-5 Encoding safety:** prefer targeted edits. On full rewrite, write UTF-8 without BOM (Python `encoding='utf-8'`; Node `'utf8'`; PowerShell `[System.IO.File]::WriteAllText($p,$c,[System.Text.UTF8Encoding]::new($false))`). In PowerShell 5.1 never write files with `>`, `Out-File`, or `Set-Content`. Verify non-ASCII files decode as UTF-8; on failure, stop and discard.
+- **BD-6 Temp hygiene:** scratch (drafts, dumps, probe output) lives in `_scratch/` (gitignored), never inside the library. Clear the scratch files *your run* created immediately before every `git commit` and again when the mapping task is done, and say what you removed. Never commit a scratch path; never delete a file you did not create -- list it and ask.
 
 ---
 
