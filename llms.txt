@@ -31,19 +31,26 @@ progressive disclosure. The agent produces a knowledge library (default
 
 Pipeline:
 0. Orient: Capability Model self-check + read MEMORY.md; create library on first use
-1. Read the input: question / bare concept / misframed input
+1. Read the input: question / bare concept / tool or technology / misframed input
 2. Locate the field (confirm only if genuinely ambiguous)
 3. Classify into the library (organic taxonomy; root stays clean)
-4. Build the field map (8-20 load-bearing concepts; Core + Extended tiers)
-5. Write the deliverable (single file or directory, by field size)
+4. Build the field map (8-20 load-bearing concepts; Core + Extended tiers) and run the earned-section triggers
+5. Write the deliverable (single file or directory, by field size); spine + earned sections
 6. Update the catalog (INDEX.md) + Library Ceiling Check (anti-clutter)
 7. Answer the original question, grounded in the map
-8. Offer the next move (deeper dive, quiz, adjacent field, reorg)
+8. Offer the next move (deeper dive, quiz, expand the search space, adjacent field, reorg)
 9. Self-check: Definition-of-Done gate before finishing
 
+Every field map carries a spine -- mental model, world model, Core/Extended
+concepts, a mermaid dependency graph, decision map, ecosystem, and diagnosed
+misconceptions -- plus earned sections (stability split, search-space expansion,
+origin story) that appear only when a named trigger fires. Maps carry judgment,
+never procedure: no installation, commands, syntax, or menu paths.
+
 Produced library is machine-readable: concept files and field maps carry YAML
-frontmatter (field, tier, related, aliases, translations, updated); INDEX.md uses
-stable relative links. English canonical + localized copies under field/<lang>/.
+frontmatter (field, tier, layer, principle_type, related, aliases, translations,
+updated; maps add stability and sections); INDEX.md uses stable relative links.
+English canonical + localized copies under field/<lang>/.
 
 Modes: Library Mode (filesystem access -> persist to disk) vs. Session Mode
 (no filesystem -> identical content inline + classification path + catalog block).
@@ -63,7 +70,8 @@ Modes: Library Mode (filesystem access -> persist to disk) vs. Session Mode
 | File | ID | Purpose |
 |------|----|---------|
 | library-discipline.md | library-discipline | Steps 3, 6: library layout, classification rules, INDEX.md catalog, Library Ceiling Check, Session Mode |
-| field-mapping-method.md | field-mapping-method | Steps 4, 5: concept selection, tiering, mental model, output templates |
+| field-mapping-method.md | field-mapping-method | Steps 4, 5: concept selection, tiering, mental model, map composition (spine + earned sections), output templates |
+| explanation-craft.md | explanation-craft | Step 5: how each section is written -- stance, world model, decision map, ecosystem, stability split, search space, misconceptions, origin, diagram discipline |
 | glossary.md | glossary | Controlled vocabulary: canonical terms for Field Mapper |
 | GIT_WORKFLOW.md | git-workflow | Any git op: commit format, branch naming, merge, repo init for versioning the library (Solo) |
 

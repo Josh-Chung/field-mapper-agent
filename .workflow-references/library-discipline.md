@@ -64,7 +64,7 @@ Rewrite whenever the library changes -- it always shows the full shape mapped: e
 _Last updated: <date> | <N> fields | <M> concepts_
 
 ## <Field Name>
-> <one-line description of the field>
+> <one-line description of the field> _(stability: stable | mixed | fast-moving)_
 - [Field map](<field>/_map.md)
 - [<Concept>](<field>/<concept>.md) -- <one-line gist> _(translations: zh)_
 - **<Sub-area>**
@@ -88,3 +88,4 @@ Run after filing, on the touched field.
 - End each answer with the **classification path**, e.g. `Distributed Systems > Reliability > Idempotency`.
 - Emit an updated **catalog block** (the `INDEX.md` content above, fenced) to paste.
 - Never claim a file was created.
+- **Nothing is dropped for being visual.** The spine, the earned sections, and every diagram are emitted inline exactly as they would be written to disk -- a mermaid block is text, so it survives Session Mode intact and no rule is relaxed.

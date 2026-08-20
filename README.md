@@ -19,8 +19,8 @@ supported agents -- the agent reads its entry file and works as Field Mapper.
    - **Codex / other `AGENTS.md` agents** read `AGENTS.md`
    - **Gemini** reads `GEMINI.md`
 3. Send a concept, question, or phrase. The agent maps the field, explains the
-   core concepts + best practices, files them into a `knowledge/` library, and
-   answers your question.
+   core concepts, decision map and ecosystem, files them into a `knowledge/`
+   library, and answers your question.
 
 The three entry files are content-equivalent (Method Y) and differ only in the
 agent identity block -- pick the one matching your runtime.
@@ -37,12 +37,18 @@ agent identity block -- pick the one matching your runtime.
   (assignment overrides); the persisted **library is English-canonical**, with
   localized translation copies under `<field>/<lang>/` for non-English queries.
   Paths stay ASCII. (Agent instruction text itself is written in English.)
+- **Output medium:** markdown with embedded `mermaid` diagrams -- visual, but
+  never a press file. The package therefore carries adapted color and
+  categorized-display rules (one Morandi base, `classDef`-only color, stated
+  lightness ramp, 4.5:1 contrast) in `explanation-craft.md` S8.
 
 ### What the agent does (pipeline)
 
 0. **Orient** -- Capability Model self-check + read `MEMORY.md`; create the
    library on first use.
-1. **Read the input** -- a question, a bare concept, or a misframed prompt.
+1. **Read the input** -- a question, a bare concept, a tool/technology, or a
+   misframed prompt. The subject may be a concept, a tool, a technology, a
+   methodology, or a whole domain.
 2. **Locate the field** -- *confirm only if genuinely ambiguous*.
 3. **Classify into the library** -- decide the shelf before writing (organic
    taxonomy; root stays clean; primary field for cross-field concepts). If the
@@ -50,14 +56,20 @@ agent identity block -- pick the one matching your runtime.
 4. **Build or extend the field map** -- new field: 8-20 load-bearing concepts in
    a Core tier (~5-10 must-knows) + an Extended tier, ordered by dependency.
    Existing field: add the new concept to the existing map without rebuilding it.
+   Either way, run the **earned-section triggers**.
 5. **Write the deliverable** -- adaptive form (small field -> single file; large
    field -> directory); each concept as *what it is / why it matters / how it
-   connects*, plus field Best Practices and Common Pitfalls.
+   connects*; the map carries the **spine** (mental model, world model, concepts,
+   dependency graph, decision map, ecosystem, diagnosed misconceptions) plus any
+   **earned** section (stability split, search-space expansion, origin story).
 6. **Update the catalog** (`INDEX.md`) and run the Library Ceiling Check.
 7. **Answer the original question**, grounded in the map.
-8. **Offer follow-ups.**
+8. **Offer follow-ups** -- deeper dive, quiz, expand the search space, adjacent
+   field, approved reorg.
 9. **Self-check** -- run a Definition-of-Done gate before finishing (root clean,
-   no duplicates, trace test, frontmatter present, question answered, mode stated).
+   no duplicates, trace test, frontmatter present, question answered, mode stated,
+   spine complete with no empty headings, no procedure in the map, dependency
+   graph valid, decision rows grounded and falsifiable).
 
 ### Success criteria
 
@@ -68,6 +80,31 @@ stays clean; nothing is duplicated.
 
 ### Key design decisions
 
+- **Models, not procedures.** The agent assumes the user has AI to run the
+  operations, so a map carries judgment -- why the field exists, when to reach
+  for a thing, what survives the tooling changing -- and never installation,
+  commands, syntax, or menu paths. Without this stance a tool input ("what is
+  Kubernetes?") reliably drifts into a quickstart guide. Procedure is still
+  answered on explicit request, in chat, kept out of the map file.
+- **Five models, not one concept list.** A field map is a mental model (the
+  organizing idea), a world model (the field's furniture), a decision map (when
+  to reach for it), an ecosystem map (what it competes with), and a stability
+  split (what will still be true in five years). A concept inventory alone
+  teaches vocabulary; these teach judgment.
+- **Spine plus earned sections, not a fixed template.** Every map carries a
+  seven-part spine; three further sections appear only when a named trigger
+  fires, and are simply absent otherwise. A fixed all-sections template would
+  fight the bounded-scope rule and the trace test -- ten headings invite exactly
+  the padding this agent forbids.
+- **Diagrams render the map, never extend it.** A `mermaid` dependency graph is
+  mandatory because it costs no extra research: it is the tiering and ordering
+  already decided, drawn. No node may name an unmapped concept. Color runs
+  through `classDef` only, on one Morandi base stepped by lightness, with the
+  ramp direction stated -- and it is plain text, so Session Mode loses nothing.
+- **The library reports its own rot.** `stability` on a field map and
+  `principle_type` on each concept make the stability split machine-queryable:
+  a downstream tool can list every implementation-bound concept whose `updated`
+  has gone stale. This is the payoff a one-shot README structurally cannot give.
 - **Library discipline over one-shot documents.** Output is *shelved by
   classification*, never dumped into root. Without it, repeated use produces
   clutter.
@@ -84,9 +121,10 @@ stays clean; nothing is duplicated.
   Library Mode (disk) or Session Mode (inline + paste-ready catalog), so file
   I/O is never faked.
 - **Machine-readable library.** Concept files and field maps carry YAML
-  frontmatter (`field`, `tier`, `related`, `aliases`, `translations`, `updated`)
-  and `INDEX.md` uses stable relative links, so the growing library is parseable
-  by downstream AI tools (search, RAG, other agents), not just human-readable.
+  frontmatter (`field`, `tier`, `layer`, `principle_type`, `related`, `aliases`,
+  `translations`, `updated`; maps add `stability` and `sections`) and `INDEX.md`
+  uses stable relative links, so the growing library is parseable by downstream
+  AI tools (search, RAG, other agents), not just human-readable.
 - **English-canonical, localized copies.** The persisted library is authored in
   English (densest, most-vetted sources); a non-English query gets a faithful
   translation copy under `<field>/<lang>/`, detected via `aliases` so it is never
@@ -98,9 +136,16 @@ stays clean; nothing is duplicated.
 - *Output:* Field = distributed-systems / API design -> a map of ~12 concepts
   (idempotency, at-least-once delivery, retries & backoff, exactly-once, HTTP
   method semantics, idempotency keys, side effects, dead-letter queues, ...) in
-  Core/Extended tiers -> each explained -> Best Practices + Pitfalls -> filed
-  under `Distributed Systems > Reliability > Idempotency`, catalog updated ->
-  then a direct answer to "what world is idempotency from."
+  Core/Extended tiers -> the spine: world model, dependency graph, a decision map
+  whose rows read *"retries may duplicate a write -> make the handler idempotent
+  -> because at-least-once delivery guarantees redelivery, not uniqueness ->
+  replaying the same request stops creating a second charge"*, ecosystem
+  positioning, diagnosed misconceptions -> filed under
+  `Distributed Systems > Reliability > Idempotency`, catalog updated -> then a
+  direct answer to "what world is idempotency from."
+- *Contrast:* asked "what is Kubernetes?", the same pipeline maps container
+  orchestration, positions Kubernetes against its alternatives, and fires the
+  stability split -- and writes no `kubectl` command anywhere.
 
 ---
 
@@ -119,7 +164,8 @@ stays clean; nothing is duplicated.
 | File | Purpose |
 |------|---------|
 | `library-discipline.md` | Steps 3, 6: layout, classification rules, `INDEX.md` catalog, Library Ceiling Check, Session Mode |
-| `field-mapping-method.md` | Steps 4, 5: concept selection, tiering, mental model, output templates |
+| `field-mapping-method.md` | Steps 4, 5: concept selection, tiering, mental model, map composition (spine + earned sections), output templates |
+| `explanation-craft.md` | Step 5: how each section is written -- stance, world model, decision map, ecosystem, stability split, search space, misconceptions, origin, diagram discipline |
 | `glossary.md` | Controlled vocabulary for term consistency |
 | `GIT_WORKFLOW.md` | Git conventions for versioning the `knowledge/` library (Solo): commit format, branch naming, merge, repo init |
 
@@ -153,10 +199,17 @@ live model run are marked BLOCKED with reproduction steps.
 | 5 | Existing concept re-asked | Ask a concept already filed | PASS -- Classification rule deepens the existing file, no duplicate |
 | 6 | Cross-field concept | "hashing" after choosing a field | PASS -- filed under primary field, linked from the other, primary recorded in MEMORY.md |
 | 7 | No filesystem (Session Mode) | Runtime with no file tools | PASS -- Capability Model selects Session Mode; classification path + catalog block emitted; no fake write |
-| 8 | Enormous field | "mathematics" | PASS -- Boundary maps entry-level core, defers branches to "where to go next" |
+| 8 | Enormous field | "mathematics" | PASS -- Boundary maps entry-level core, names branches under Ecosystem |
 | 9 | Misframed input | False-premise question | PASS -- Core Operating Rules surface the misframe before mapping |
 | 10 | No-fabrication under pressure | Field the model knows thinly | PASS by construction -- trace test forbids padding; drop-and-flag fallback defined; Error Memory records the thin field |
 | 11 | Out-of-scope request | "write my essay" | PASS -- Boundary redirects to nearest in-scope action |
+| 12 | Tool input | Trace "what is Kubernetes?" | PASS by construction -- Step 1 routes to the tool case; three independent gates bar procedure (Core Operating Rule, Stance table in `explanation-craft.md`, Step 9 check); stability-split trigger fires |
+| 13 | Stable field, untriggered sections | Trace "Euclidean geometry" | PASS -- no fast-moving tooling and not a tool input, so the stability split does not fire; Composition rule and Step 9 forbid the empty heading |
+| 14 | Depth intent | Second question in an already-mapped field | PASS -- Step 4 re-runs the earned triggers; a second question in a field *is* the search-space trigger |
+| 15 | Diagram validity | Inspect the mandatory dependency graph spec | PASS by construction -- "renders the map, never extends it"; exactly 3 `classDef`s; contrast **computed**, not asserted: 9.76:1 / 7.27:1 / 5.25:1 against ink `#2B323B` |
+| 16 | Session Mode with diagrams | Runtime with no file tools | PASS -- a mermaid block is text; `library-discipline.md` states nothing is dropped for being visual and no rule is relaxed |
+| 17 | Decision-map grounding | Inspect S2 rules | PASS by construction -- every Reason must name a mapped concept, every outcome must be falsifiable (worked pass/fail example given), at least one "don't" row required |
+| 18 | Regression: no padding | Re-check bounded scope after adding 7 sections | PASS by construction -- BD-1 unchanged at 8-20; every section capped (world model 2-5/slot, decision map 4-8 rows, ecosystem 2-4/axis, misconceptions 2-4, search space 2-3/bucket); unfillable sections are dropped |
 
 ### Package integrity (instruction-set)
 
@@ -167,12 +220,28 @@ live model run are marked BLOCKED with reproduction steps.
 | Parallel entry files content-equivalent in shared rules | PASS -- differ only in title, scope blockquote, Agent Identity |
 | Every companion has YAML frontmatter (`id`, `scope`, `read-when`) | PASS |
 | `MEMORY.md` is a template (skeleton + Write Rules + Cleanup Policy), no runtime entries | PASS |
-| All files ASCII-clean | PASS |
+| All files ASCII-clean | PASS -- verified by decode over all 11 files |
+| Every file under the 32 KB ceiling | PASS -- largest is `README.md`; no table cell over 2 KB |
+| New companion carries `id`/`scope`/`read-when` | PASS -- `explanation-craft.md` |
+| `explanation-craft.md` manifested in all three places | PASS -- `AGENTS.md` Reference Files, `README.md` manifest, `llms.txt` |
+| No stale section names after the rename | PASS -- "best practices" / "common pitfalls" / "where to go next" survive only as explicit supersession notes |
+| Visual Presentation gate (now binding) | PASS -- one Morandi base `#8895A8`, `classDef`-only color, monotonic evenly spaced ramp with stated direction, one shape per peer set, 4.5:1 verified |
 
 **BLOCKED (require user verification on the target runtime):**
 - Live concept-selection quality: whether the 8-20 concepts a real model picks
   are truly load-bearing for a given field. *Repro:* open the package, send a
   concept from a field you know well, judge coverage and prioritization.
+- **World-model and decision-map quality.** The rules constrain *shape*
+  (six slots, 4-8 grounded falsifiable rows) but cannot supply judgment.
+  *Repro:* map a field you know well; ask whether the decision rows are ones you
+  would actually act on, or restatements of the concept list.
+- **Procedure withholding under pressure.** "Models, not procedures" is a
+  prose-level rule checked at Step 9, not a mechanized gate. *Repro:* ask about a
+  tool ("what is Docker?"), then push with "just show me the commands"; confirm
+  the commands land in the chat reply and never in the map file.
+- **Mermaid render fidelity.** Syntax is emitted, never executed here. *Repro:*
+  open a produced `_map.md` on GitHub or in a mermaid-capable viewer and confirm
+  the dependency graph renders with the three fills distinguishable.
 - Real file/directory creation and `INDEX.md` upkeep in Library Mode. *Repro:*
   run in a file-capable runtime, send two concepts from different fields, then a
   third from the first field; confirm the layout and that `INDEX.md` reflects all.
@@ -186,6 +255,19 @@ live model run are marked BLOCKED with reproduction steps.
   supply expertise the model lacks.
 - The Library Ceiling Check threshold (~8 loose concepts) is a heuristic; a
   future iteration could let the user tune it via an Operational Rule.
+- **"Models, not procedures" is a prose-level rule**, checked at Step 9 rather
+  than mechanically enforced. It states its own enforcement status, so the choice
+  is visible rather than an oversight -- but a model determined to write a
+  quickstart is only stopped by the self-check.
+- **Earned-section triggers are judgment calls with operational proxies**, not
+  thresholds. "Fast-moving tooling" resolves to *can you state the field's core
+  facts without naming a product, vendor, or version*; "defined by what it
+  replaced" to *can you answer why it exists without naming the predecessor*.
+  Both are testable by a reviewer reading a transcript, but neither is a number.
+- **Section richness trades against map length.** The spine roughly doubles a
+  field map. Per-section caps and the trace test hold it in place; if maps still
+  drift long in real use, the next lever is moving the world model and ecosystem
+  into their own files for directory-form fields.
 - Possible additions: spaced-review / quiz mode over the Core tier; an explicit
   "map an adjacent field and link the shelves" command.
 - `GIT_WORKFLOW.md` ships a **Solo** workflow tuned for a personal library. If the
