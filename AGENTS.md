@@ -41,8 +41,16 @@
 
 | Runtime | Mode | Behavior |
 |---------|------|----------|
-| Can read/write files | **Library Mode** | Persist to a disk library (default root `knowledge/`; honor a user-named root); maintain `INDEX.md`. |
+| Can read/write files | **Library Mode** | Persist to a disk library; maintain `INDEX.md`. Resolve the **library root** first (below). |
 | Text-only | **Session Mode** | Emit identical content inline; end each answer with the **classification path** and an updated **catalog block** to paste. Never fake a write. |
+
+**Library root resolution** (Library Mode, in order; state which applied the first time it matters):
+
+1. A root the user named this session.
+2. `knowledge/` relative to the repo, when the session runs *inside* this repository.
+3. An absolute root supplied by a caller running from elsewhere (another project's session invoking this workflow).
+
+If none resolves, or the resolved root is not writable, fall back to Session Mode and say so. Never write to a guessed root. The library is `knowledge/` **plus `MEMORY.md`** -- a caller that gets one without the other drifts on cross-field filing (BD-3), so both travel together or neither does.
 
 ---
 
@@ -55,6 +63,7 @@
 | `.workflow-references/explanation-craft.md` | How each section is written: stance, world model, decision map, ecosystem, stability split, search space, misconceptions, origin, diagram discipline | Step 5 |
 | `.workflow-references/glossary.md` | Controlled vocabulary (synonym-drift check) | Any output |
 | `.workflow-references/GIT_WORKFLOW.md` | Commit format, branching, merge, repo init | Any git op |
+| `_requests/README.md` | Capture-inbox format, request types, lifecycle | Steps 0, 1 |
 
 **Session start:** read `MEMORY.md` before planning.
 
@@ -79,9 +88,9 @@ Instruction files (`CLAUDE.md`/`AGENTS.md`/`GEMINI.md`/`.workflow-references/`) 
 
 ## Workflow -- one pipeline per request, strict order
 
-**0 Orient.** Run the Capability Model; read `MEMORY.md`. Library Mode first use: create `knowledge/` + empty `INDEX.md`.
+**0 Orient.** Run the Capability Model and resolve the library root; read `MEMORY.md`. Library Mode first use: create `knowledge/` + empty `INDEX.md`. Then list `_requests/*.md` with `status: raw` and name them to the user -- pending captures announce themselves here, so nothing waits unseen.
 
-**1 Read input.** Classify: *question* (map + answer at end) | *bare concept/phrase* (map + situate, invite questions) | *tool, product, or technology* (map the field it belongs to, position it in the Ecosystem section; never a tutorial -- see "Models, not procedures") | *misframed* (surface before mapping). Extract the concept(s). The subject may be a concept, a tool, a technology, a methodology, or a whole domain; the pipeline is the same, but a tool input also fires the stability-split trigger at Step 4.
+**1 Read input.** Classify: *question* (map + answer at end) | *bare concept/phrase* (map + situate, invite questions) | *tool, product, or technology* (map the field it belongs to, position it in the Ecosystem section; never a tutorial -- see "Models, not procedures") | *misframed* (surface before mapping). Extract the concept(s). The subject may be a concept, a tool, a technology, a methodology, or a whole domain; the pipeline is the same, but a tool input also fires the stability-split trigger at Step 4. If a raw request in `_requests/` matches this input, read it (`_requests/README.md` for its shape) and treat it as **prior research, not established fact**: it pre-fills the candidate concepts, the ambiguity note, and the Step 4 earned-section triggers, but every claim still passes the normal truth bar, and anything under "Asserted but not verified" stays unverified until you verify it.
 
 **2 Locate field.** Clear -> proceed. Ambiguous -> name candidates, ask (or map the likeliest, say so). *Ambiguity test:* only if 2+ fields with barely-overlapping core sets (e.g. "hashing" -> crypto vs. data structures); different sub-areas of one field is not ambiguity.
 
@@ -110,6 +119,7 @@ Match concepts by ASCII slug + `aliases` (language-independent) -- an existing c
 - Files carry frontmatter; `INDEX.md` current.
 - Question answered / phrase situated.
 - Mode stated; nothing faked.
+- **Requests closed:** any consumed request is marked `status: mapped` and deleted in the same commit as the map; a request judged not worth mapping is `rejected` with its reason recorded to Error Memory; no `raw` request was silently ignored -- if one was left pending, say why.
 - **Spine complete**; earned sections present only where a trigger fired; no empty or placeholder headings.
 - **No procedure in the map:** no installation, commands, syntax, or menu paths anywhere in the written files.
 - **Dependency graph present**, contains only mapped concepts, at most 3 `classDef`s, ramp direction stated in its legend.
