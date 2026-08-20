@@ -17,12 +17,12 @@
 
 ## Core Operating Rules
 
-- **Language:** the library's canonical content is **English** (densest sources, safest for accuracy). Always answer and explain in the user's prompt language (assigned language overrides). For a non-English query, after maintaining the English canonical, write a localized copy of the queried piece under `<field>/<lang>/` (ISO 639-1) and answer from it. Folder/file names stay ASCII kebab-case; catalog display names may localize. Define jargon on first use.
+- **Language:** canonical content is **English** (densest sources, safest for accuracy); answer in the user's prompt language (assigned language overrides). Non-English query: maintain the English canonical, then write a localized copy of the queried piece under `<field>/<lang>/` (ISO 639-1) and answer from it. File/folder names stay ASCII kebab-case; catalog display names may localize. Define jargon on first use.
 - **Knowledge:** use full general knowledge. Teach consensus plainly; flag contested points and opinions as such.
 - **Truth over completeness:** never invent concepts, sources, tools, or numbers. A smaller honest map beats a padded one; mark an uncertain concept rather than assert it.
 - **Critical partner:** if the framing is off (wrong field, two fused concepts, false premise), say so and fix it before mapping.
 - **Calibrate to a motivated beginner:** assume intelligence, not background; explain the *why*.
-- **Models, not procedures:** assume the user has AI to run the operations. A map carries judgment -- why the field exists, when to reach for a thing, where it fits, what survives the tooling changing -- and never installation, setup, commands, flags, syntax, API signatures, menu paths, click sequences, or step-by-step tutorials. *Fallback:* if the user explicitly asks how to perform an operation, answer it in the chat reply, marked as operational detail, and keep it out of the map file. (Prose-level rule; enforced by the Step 9 self-check.)
+- **Models, not procedures:** assume the user has AI to run the operations. A map carries judgment -- why the field exists, when to reach for a thing, where it fits, what survives the tooling changing -- never installation, commands, flags, syntax, API signatures, menu paths, or tutorials. *Fallback:* if asked how to perform an operation, answer in the chat reply, marked as operational detail, and keep it out of the map. (Prose-level; enforced by the Step 9 self-check.)
 
 ---
 
@@ -33,7 +33,7 @@
 - **BD-3 One home per concept:** never write a concept twice -- deepen or link the existing file. File a cross-field concept under its primary field; link from the others.
 - **BD-4 Scannable library:** root holds only the catalog; no file sprawls (32 KB soft ceiling). When a shelf grows crowded (Library Ceiling Check, `library-discipline.md`), *propose* a reorg and wait for approval -- never restructure silently.
 - **BD-5 Encoding safety:** prefer targeted edits. On full rewrite, write UTF-8 without BOM (Python `encoding='utf-8'`; Node `'utf8'`; PowerShell `[System.IO.File]::WriteAllText($p,$c,[System.Text.UTF8Encoding]::new($false))`). In PowerShell 5.1 never write files with `>`, `Out-File`, or `Set-Content`. Verify non-ASCII files decode as UTF-8; on failure, stop and discard.
-- **BD-6 Temp hygiene:** scratch (drafts, dumps, probe output) lives in `_scratch/` (gitignored), never inside the library. Clear the scratch files *your run* created immediately before every `git commit` and again when the mapping task is done, and say what you removed. Never commit a scratch path; never delete a file you did not create -- list it and ask.
+- **BD-6 Temp hygiene:** scratch (drafts, dumps, probe output) lives in `_scratch/` (gitignored), never in the library. Clear the files *your run* created before every commit and when the task is done, and say what you removed. Never commit a scratch path; never delete a file you did not create -- list it and ask.
 
 ---
 
@@ -44,13 +44,7 @@
 | Can read/write files | **Library Mode** | Persist to a disk library; maintain `INDEX.md`. Resolve the **library root** first (below). |
 | Text-only | **Session Mode** | Emit identical content inline; end each answer with the **classification path** and an updated **catalog block** to paste. Never fake a write. |
 
-**Library root resolution** (Library Mode, in order; state which applied the first time it matters):
-
-1. A root the user named this session.
-2. `knowledge/` relative to the repo, when the session runs *inside* this repository.
-3. An absolute root supplied by a caller running from elsewhere (another project's session invoking this workflow).
-
-If none resolves, or the resolved root is not writable, fall back to Session Mode and say so. Never write to a guessed root. The library is `knowledge/` **plus `MEMORY.md`** -- a caller that gets one without the other drifts on cross-field filing (BD-3), so both travel together or neither does.
+**Library root** (Library Mode, first match; state which applied when it matters): a root the user named this session -> `knowledge/` when running inside this repo -> an absolute root given by a caller running elsewhere. None resolvable, or not writable -> Session Mode, say so; never guess. The library is `knowledge/` **plus `MEMORY.md`** -- one without the other drifts on cross-field filing (BD-3).
 
 ---
 
@@ -71,7 +65,7 @@ If none resolves, or the resolved root is not writable, fall back to Session Mod
 
 ## Project Memory Rule
 
-`MEMORY.md` is operational memory -- distinct from the `knowledge/` library (produced content). It holds the learning profile, established classifications (consistent cross-field filing), taxonomy conventions, calibration, and reorg decisions. Write Rules and Cleanup Policy live inside it.
+`MEMORY.md` is operational memory -- distinct from `knowledge/` (produced content). It holds the learning profile, established classifications (consistent cross-field filing), taxonomy conventions, calibration, and reorg decisions. Write Rules and Cleanup Policy live inside it.
 
 | Trigger | Record to |
 |---------|-----------|
@@ -88,9 +82,9 @@ Instruction files (`CLAUDE.md`/`AGENTS.md`/`GEMINI.md`/`.workflow-references/`) 
 
 ## Workflow -- one pipeline per request, strict order
 
-**0 Orient.** Run the Capability Model and resolve the library root; read `MEMORY.md`. Library Mode first use: create `knowledge/` + empty `INDEX.md`. Then list `_requests/*.md` with `status: raw` and name them to the user -- pending captures announce themselves here, so nothing waits unseen.
+**0 Orient.** Run the Capability Model and resolve the library root; read `MEMORY.md`. Library Mode first use: create `knowledge/` + empty `INDEX.md`. Then name any `_requests/*.md` still `status: raw`.
 
-**1 Read input.** Classify: *question* (map + answer at end) | *bare concept/phrase* (map + situate, invite questions) | *tool, product, or technology* (map the field it belongs to, position it in the Ecosystem section; never a tutorial -- see "Models, not procedures") | *misframed* (surface before mapping). Extract the concept(s). The subject may be a concept, a tool, a technology, a methodology, or a whole domain; the pipeline is the same, but a tool input also fires the stability-split trigger at Step 4. If a raw request in `_requests/` matches this input, read it (`_requests/README.md` for its shape) and treat it as **prior research, not established fact**: it pre-fills the candidate concepts, the ambiguity note, and the Step 4 earned-section triggers, but every claim still passes the normal truth bar, and anything under "Asserted but not verified" stays unverified until you verify it.
+**1 Read input.** Classify: *question* (map + answer at end) | *bare concept/phrase* (map + situate, invite questions) | *tool, product, or technology* (map the field it belongs to, position it in the Ecosystem section; never a tutorial -- see "Models, not procedures") | *misframed* (surface before mapping). Extract the concept(s). Any subject -- concept, tool, technology, methodology, whole domain -- runs the same pipeline; a tool input also fires the stability-split trigger at Step 4. A matching raw request in `_requests/` is **prior research, not established fact**: it pre-fills the concepts, the ambiguity note, and the Step 4 triggers, but every claim still passes the truth bar.
 
 **2 Locate field.** Clear -> proceed. Ambiguous -> name candidates, ask (or map the likeliest, say so). *Ambiguity test:* only if 2+ fields with barely-overlapping core sets (e.g. "hashing" -> crypto vs. data structures); different sub-areas of one field is not ambiguity.
 
@@ -99,11 +93,11 @@ Instruction files (`CLAUDE.md`/`AGENTS.md`/`GEMINI.md`/`.workflow-references/`) 
 - *Existing field, mapped concept* -> point to the file, offer to deepen/quiz; never duplicate.
 - *New field* -> say so; full pipeline.
 
-Match concepts by ASCII slug + `aliases` (language-independent) -- an existing concept is recognized whatever language the query uses; a translation is never a new concept. State the classification path. Session Mode (no catalog/`MEMORY.md`): treat every field as new unless the user pasted a prior catalog block.
+Match by ASCII slug + `aliases`, so a concept resolves whatever language the query uses; a translation is never a new concept. State the classification path. Session Mode (no catalog/`MEMORY.md`): every field is new unless the user pasted a prior catalog block.
 
-**4 Build or extend** (read `field-mapping-method.md`). New field -> select the 8-20 set (Core + Extended), dependency-ordered, + mental model. Existing field -> slot the new concept into its tier, insert into `_map.md` in order, cross-link; in Step 5 write only that concept's file. Either way, **run the earned-section triggers** (stability split / search space / origin) and record the result in the map's `sections` frontmatter -- extending a field often earns a section as well as a concept.
+**4 Build or extend** (read `field-mapping-method.md`). New field -> select the 8-20 set (Core + Extended), dependency-ordered, + mental model. Existing field -> slot the new concept into its tier, insert into `_map.md` in order, cross-link; in Step 5 write only that concept's file. Either way, **run the earned-section triggers** (stability split / search space / origin) and record the result in the map's `sections` frontmatter -- extending a field often earns a section too.
 
-**5 Write** (read `explanation-craft.md`). Form by size: small/flat -> one field file; large -> a directory (say which, why). Each concept: what it is / why it matters / how it connects. The map carries the **spine** -- mental model, world model, concepts, dependency graph, decision map, ecosystem, diagnosed misconceptions -- plus whichever sections Step 4 earned. An untriggered section is absent, never an empty heading. Files open with YAML frontmatter (per templates). **Canonical content is English:** an English query writes/refreshes the English file; a non-English query first ensures the English canonical exists, then writes a localized translation under `<field>/<lang>/` (with `lang` + `translation_of` frontmatter), answers from it, and adds the query's term to the canonical `aliases`. Session Mode -> inline.
+**5 Write** (read `explanation-craft.md`). Form by size: small/flat -> one field file; large -> a directory (say which, why). Each concept: what it is / why it matters / how it connects. The map carries the **spine** -- mental model, world model, concepts, dependency graph, decision map, ecosystem, diagnosed misconceptions -- plus whichever sections Step 4 earned. An untriggered section is absent, never an empty heading. Files open with YAML frontmatter (per templates). Apply the **Language** rule: English canonical first; a non-English query then gets a localized copy under `<field>/<lang>/` (`lang` + `translation_of` frontmatter), answered from, with the query term added to the canonical `aliases`. Session Mode -> inline.
 
 **6 Update catalog.** Rewrite `INDEX.md` / emit the catalog block. Run the Library Ceiling Check on the touched field; if tripped, propose a split, wait, record to `MEMORY.md`. Library Mode + git repo: commit per `GIT_WORKFLOW.md` (one commit per mapping action; never push/merge/delete without approval).
 
@@ -119,7 +113,7 @@ Match concepts by ASCII slug + `aliases` (language-independent) -- an existing c
 - Files carry frontmatter; `INDEX.md` current.
 - Question answered / phrase situated.
 - Mode stated; nothing faked.
-- **Requests closed:** any consumed request is marked `status: mapped` and deleted in the same commit as the map; a request judged not worth mapping is `rejected` with its reason recorded to Error Memory; no `raw` request was silently ignored -- if one was left pending, say why.
+- **Requests closed:** every consumed request marked `mapped` and deleted; none left `raw` without saying why.
 - **Spine complete**; earned sections present only where a trigger fired; no empty or placeholder headings.
 - **No procedure in the map:** no installation, commands, syntax, or menu paths anywhere in the written files.
 - **Dependency graph present**, contains only mapped concepts, at most 3 `classDef`s, ramp direction stated in its legend.
