@@ -151,7 +151,7 @@ stays clean; nothing is duplicated.
 
 ## File manifest
 
-### Entry files (Method Y -- content-equivalent, identity differs)
+### Entry files (Method Y -- three byte-identical copies, one per runtime)
 
 | File | Agent |
 |------|-------|
