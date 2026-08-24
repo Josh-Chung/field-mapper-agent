@@ -167,8 +167,9 @@ Scratch never becomes library clutter.
   single confirmation before any operation touching `main`.
 - Prefer `git merge --no-ff <branch>` so each mapping session leaves a visible
   bubble in history.
-- After merge (user-approved), delete the merged branch. **Never delete** `main`,
-  the current branch, or any branch with unmerged commits.
+- After merge (user-approved), delete the merged branch. **Never delete** `main`
+  or the current branch; a branch with unmerged commits only when the user asks
+  for it by name.
 
 ### B.3 Reorganization Commits (Library Ceiling Check)
 
@@ -200,5 +201,5 @@ Core (Part A) already prepares the library to graduate without rework.
 **Commit template:** `<type>(<field>): <imperative description <=72 chars>`
 **Types:** `feat`, `docs`, `refactor`, `fix`, `chore`
 **Branch prefixes:** `field/`, `concept/`, `reorg/`, `fix/`
-**Never delete:** `main`, the branch you are on, any branch with unmerged commits.
+**Never delete:** `main` or the branch you are on; a branch with unmerged commits only when the user names it (report what is on it, then its tip SHA).
 **Agent boundary:** never push, merge, or delete branches without user approval.
