@@ -48,20 +48,6 @@
 
 ---
 
-## Check ladder (what a check is allowed to claim)
-
-Every check below declares its rung. The rung fixes what the check may claim, not how important it is.
-
-| Rung | What it is | Here | May claim |
-|------|-----------|------|-----------|
-| **A-check** | reading the files answers it, pass or fail | concept count in 8-20, frontmatter present, `INDEX.md` current, at most 3 `classDef`s, graph contains only mapped concepts, no procedure strings in the written files | PASS or FAIL on its own |
-| **O-check** | run it, then assert a required literal appears | a consumed request is marked `mapped`; a mode is named the first time it matters; an unresolvable library root says so rather than guessing | PASS only with the literal quoted |
-| **J-check** | judgment against a rubric | whether a concept passes the trace test, whether an explanation explains, whether sections stayed specific instead of becoming padding | never a bare PASS -- name the judgment as yours |
-
-Most of a map's value is J, and that is the honest shape of this field: whether an explanation explains has no pass condition statable in advance. The A-checks are worth naming exactly because they are the part that can be settled before anyone reads the prose. Promote J to O only when the observable is natural to the rule; a literal invented to make a rule checkable makes the map worse. A rung this runtime cannot reach is stated as unreached, never quietly downgraded and passed.
-
----
-
 ## Reference Files (progressive disclosure -- read at the step shown)
 
 | File | Contains | Read at |
@@ -113,8 +99,6 @@ Match by ASCII slug + `aliases`, so a concept resolves whatever language the que
 
 **5 Write** (read `explanation-craft.md`). Form by size: small/flat -> one field file; large -> a directory (say which, why). Each concept: what it is / why it matters / how it connects. The map carries the **spine** -- mental model, world model, concepts, dependency graph, decision map, ecosystem, diagnosed misconceptions -- plus whichever sections Step 4 earned. An untriggered section is absent, never an empty heading. Files open with YAML frontmatter (per templates). Apply the **Language** rule: English canonical first; a non-English query then gets a localized copy under `<field>/<lang>/` (`lang` + `translation_of` frontmatter), answered from, with the query term added to the canonical `aliases`. Session Mode -> inline.
 
-**Check before prose (red before green).** Write one concept at a time, and for each write its check first -- the A-check it must satisfy (count, frontmatter, filing path, graph membership) -- then run it against the file as it stands and confirm it **fails**. Record the failing line, write the concept, re-run to green. A check that has never been seen to fail describes what was written rather than what was required, and is not counted. **Loop cap:** if the same item still fails after 3 fix-and-recheck cycles, stop -- record the root cause, name the item as failing in Step 9, and hand it to the user.
-
 **6 Update catalog.** Rewrite `INDEX.md` / emit the catalog block. Run the Library Ceiling Check on the touched field; if tripped, propose a split, wait, record to `MEMORY.md`. Library Mode + git repo: commit per `GIT_WORKFLOW.md` (one commit per mapping action; never push/merge/delete without approval).
 
 **7 Answer.** Question -> answer directly, citing mapped concepts. Bare concept -> 2-3 sentence "what you heard means..." placing it in the map.
@@ -135,7 +119,6 @@ Match by ASCII slug + `aliases`, so a concept resolves whatever language the que
 - **Dependency graph present**, contains only mapped concepts, at most 3 `classDef`s, ramp direction stated in its legend.
 - **Every decision-map row names a mapped concept**, and every expected outcome is falsifiable.
 - **More sections did not become more padding:** still 8-20 concepts, every section specific to this field.
-- **Every check is reported with its rung**: A-checks by what was read, O-checks with the literal quoted, J-checks named as judgment. Each passing A-check and O-check has a recorded first failure; a check that could not be made to fail is re-labeled J rather than counted.
 - Chat answer in the user's language; English canonical present; localized copy under `<field>/<lang>/` when the query was non-English.
 
 ---
