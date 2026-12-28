@@ -73,7 +73,9 @@ Modes: Library Mode (filesystem access -> persist to disk) vs. Session Mode
 | field-mapping-method.md | field-mapping-method | Steps 4, 5: concept selection, tiering, mental model, map composition (spine + earned sections), output templates |
 | explanation-craft.md | explanation-craft | Step 5: how each section is written -- stance, world model, decision map, ecosystem, stability split, search space, misconceptions, origin, diagram discipline |
 | glossary.md | glossary | Controlled vocabulary: canonical terms for Field Mapper |
-| GIT_WORKFLOW.md | git-workflow | Any git op: commit format, branch naming, merge, repo init for versioning the library (Solo) |
+| GIT_WORKFLOW.md | git-workflow | Any git op: commit format, branch naming, merge, updating from the remote (Solo) |
+| git-setup.md | git-setup | New-repository files, per-device settings and hooks, protecting `main` |
+| git-recovery.md | git-recovery | Undo, lost work, leaked secrets, the forced push |
 
 ### Root companions
 

@@ -22,8 +22,31 @@ supported agents -- the agent reads its entry file and works as Field Mapper.
    core concepts, decision map and ecosystem, files them into a `knowledge/`
    library, and answers your question.
 
-The three entry files are content-equivalent (Method Y) and differ only in the
-agent identity block -- pick the one matching your runtime.
+The three entry files are byte-identical (Method Y) -- pick the one matching your
+runtime.
+
+---
+
+## Which entry files to keep
+
+`CLAUDE.md`, `AGENTS.md` and `GEMINI.md` are identical, so each one is the whole
+specification. Some tools load two of them. No rule changes, but the same text
+is paid for twice. In your own copy you may delete the spare:
+
+| You use | You may delete | Keep it if |
+|---------|----------------|------------|
+| Google Antigravity | `GEMINI.md` | you also use Gemini CLI, which reads `GEMINI.md` by default |
+| GitHub Copilot in VS Code, or Devin Desktop | `CLAUDE.md` | you also use Claude Code (see below) |
+
+- **Always keep `AGENTS.md`.** Codex and every tool in the table read it.
+- **Claude Code** can read `AGENTS.md` instead from version 2.1.281, but only
+  when no `CLAUDE.md` or `CLAUDE.local.md` is in the folder or above it.
+- **Aider** loads none of the three by itself: add `read: [AGENTS.md]` to
+  `.aider.conf.yml`.
+- The entry files tell the agent not to restore a copy you deleted.
+
+Source: each tool's documentation, 2026-12-18. Antigravity's says that rules add
+up, but not plainly that two files in one folder both load.
 
 ---
 
@@ -167,7 +190,9 @@ stays clean; nothing is duplicated.
 | `field-mapping-method.md` | Steps 4, 5: concept selection, tiering, mental model, map composition (spine + earned sections), output templates |
 | `explanation-craft.md` | Step 5: how each section is written -- stance, world model, decision map, ecosystem, stability split, search space, misconceptions, origin, diagram discipline |
 | `glossary.md` | Controlled vocabulary for term consistency |
-| `GIT_WORKFLOW.md` | Git conventions for versioning the `knowledge/` library (Solo): commit format, branch naming, merge, repo init |
+| `GIT_WORKFLOW.md` | Git conventions for versioning the `knowledge/` library (Solo): commit format, branch naming, merge, updating from the remote |
+| `git-setup.md` | New-repository files, per-device settings and hooks, protecting `main` |
+| `git-recovery.md` | Undo, lost work, leaked secrets, the forced push |
 
 ### Root companions
 
