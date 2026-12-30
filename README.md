@@ -94,6 +94,17 @@ up, but not plainly that two files in one folder both load.
    spine complete with no empty headings, no procedure in the map, dependency
    graph valid, decision rows grounded and falsifiable).
 
+### Loop fit: `ladder-only`
+
+| Test | Verdict |
+|------|---------|
+| Statable | Holds in part: concept count, links and required sections; not whether an explanation is good |
+| Cheap | Holds for that part |
+| A loop to live in | **Fails** |
+
+A map is written once and checked at the end (step 9). A gap is repaired in place;
+no recorded failure changes what is built next, so no check is asked to fail first.
+
 ### Success criteria
 
 After reading, a motivated beginner has the field's vocabulary and mental model,
